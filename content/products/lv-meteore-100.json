@@ -1,0 +1,14 @@
+{
+  "order": 70,
+  "id": "lv-meteore-100",
+  "family": "Fresh",
+  "image": "assets/img/products/meteore.webp",
+  "brand": "Louis Vuitton",
+  "name": "Météore",
+  "size": "100ml",
+  "price": 100,
+  "gender": "men",
+  "color": "#4f7f8c",
+  "shape": "square",
+  "inStock": true
+}

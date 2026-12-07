@@ -1,0 +1,15 @@
+{
+  "order": 110,
+  "id": "chanel-coco-mademoiselle-100",
+  "family": "Floral",
+  "image": "assets/img/products/coco-mademoiselle.webp",
+  "brand": "Chanel",
+  "name": "Coco Mademoiselle",
+  "size": "100ml",
+  "price": 100,
+  "gender": "women",
+  "featured": true,
+  "color": "#d6a77a",
+  "shape": "square",
+  "inStock": true
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop All Fragrances | MAVEX Collection</title>
+<meta name="description" content="Browse original designer and niche perfumes for him, for her and unisex at MAVEX Collection.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/img/logo.jpeg">
+<meta property="og:title" content="Shop All Fragrances | MAVEX Collection">
+<meta property="og:description" content="Browse original designer and niche perfumes for him, for her and unisex at MAVEX Collection.">
+<meta property="og:image" content="assets/img/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{if(localStorage.getItem("mavex_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">The collection</span>
+      <h1>All fragrances</h1>
+      <p>Original designer and niche perfumes, sealed and ready to ship.</p>
+    </div>
+  </section>
+  <div class="container">
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Filter by collection">
+        <button class="chip" data-gender="all">All</button>
+        <button class="chip" data-gender="men">For Him</button>
+        <button class="chip" data-gender="women">For Her</button>
+        <button class="chip" data-gender="unisex">Unisex</button>
+      </div>
+      <div class="filter-right">
+        <input class="field" id="search" type="search" placeholder="Search brand, scent or note" aria-label="Search">
+        <select class="field" id="brand" aria-label="Filter by brand"><option value="">All brands</option></select>
+        <select class="field" id="family" aria-label="Filter by scent"><option value="">All scents</option></select>
+        <select class="field" id="sort" aria-label="Sort">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <p class="muted" id="result-count" style="font-size:.85rem;margin-bottom:18px"></p>
+    <div class="grid" id="shop-grid"></div>
+    <div style="height:90px"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

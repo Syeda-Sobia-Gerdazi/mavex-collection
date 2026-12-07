@@ -1,0 +1,14 @@
+{
+  "order": 100,
+  "id": "ysl-libre-berry-crush-90",
+  "family": "Floral",
+  "image": "assets/img/products/libre-berry-crush.webp",
+  "brand": "Yves Saint Laurent",
+  "name": "Libre Berry Crush",
+  "size": "90ml",
+  "price": 100,
+  "gender": "women",
+  "color": "#8e2a4f",
+  "shape": "square",
+  "inStock": true
+}

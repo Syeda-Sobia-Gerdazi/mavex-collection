@@ -1,0 +1,14 @@
+{
+  "order": 50,
+  "id": "lv-pur-oud-100",
+  "family": "Warm & Woody",
+  "image": "assets/img/products/pur-oud.webp",
+  "brand": "Louis Vuitton",
+  "name": "Pur Oud",
+  "size": "100ml",
+  "price": 100,
+  "gender": "unisex",
+  "color": "#2a1a12",
+  "shape": "square",
+  "inStock": true
+}

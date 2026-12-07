@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | MAVEX Collection</title>
+<meta name="description" content="Get in touch with MAVEX Collection about orders, delivery or fragrance advice.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/img/logo.jpeg">
+<meta property="og:title" content="Contact Us | MAVEX Collection">
+<meta property="og:description" content="Get in touch with MAVEX Collection about orders, delivery or fragrance advice.">
+<meta property="og:image" content="assets/img/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{if(localStorage.getItem("mavex_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<main>
+  <section class="page-head"><div class="container"><span class="eyebrow">We are here to help</span><h1>Contact us</h1><p>Questions about an order, delivery or finding your perfect scent? Send us a message.</p></div></section>
+  <div class="container contact-grid">
+    <div class="contact-card">
+      <h3>Customer care</h3>
+      <p class="muted">We aim to reply within one working day.</p>
+      <p><a data-email href="#">Email us</a></p>
+      <h3 style="margin-top:26px">Hours</h3>
+      <p class="muted">Monday – Friday, 9:00 – 17:00 (UK time)</p>
+      <h3 style="margin-top:26px">Orders</h3>
+      <p class="muted">Please include your order number so we can help you faster.</p>
+    </div>
+    <div>
+      <div class="success-box" id="sent-box" hidden>Thank you — your message has been sent. We will be in touch soon.</div>
+      <form class="form" name="contact" method="POST" action="contact.html?sent=1" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <label>Name <input class="field" name="name" required autocomplete="name"></label>
+        <label>Email <input class="field" type="email" name="email" required autocomplete="email"></label>
+        <label>Order number (optional) <input class="field" name="order"></label>
+        <label>Message <textarea class="field" name="message" required></textarea></label>
+        <button class="btn btn-gold" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

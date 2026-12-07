@@ -1,0 +1,14 @@
+{
+  "order": 60,
+  "id": "lv-les-sables-roses-100",
+  "family": "Warm & Woody",
+  "image": "assets/img/products/les-sables-roses.webp",
+  "brand": "Louis Vuitton",
+  "name": "Les Sables Roses",
+  "size": "100ml",
+  "price": 100,
+  "gender": "unisex",
+  "color": "#c98a8a",
+  "shape": "square",
+  "inStock": true
+}

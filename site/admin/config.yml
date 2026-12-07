@@ -1,0 +1,97 @@
+# MAVEX Collection — admin panel (Decap CMS) ki settings
+backend:
+  name: github
+  repo: Syeda-Sobia-Gerdazi/mavex-collection
+  branch: main
+  commit_messages:
+    create: "Naya perfume: {{slug}}"
+    update: "Perfume update: {{slug}}"
+    delete: "Perfume hataya: {{slug}}"
+    uploadMedia: "Photo upload: {{path}}"
+    deleteMedia: "Photo hatayi: {{path}}"
+
+site_url: https://mavexcollection.co.uk
+display_url: https://mavexcollection.co.uk
+logo_url: https://mavexcollection.co.uk/assets/img/logo.jpeg
+locale: en
+
+media_folder: site/assets/img/products
+public_folder: assets/img/products
+
+collections:
+  - name: products
+    label: Perfumes
+    label_singular: Perfume
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: id
+    slug: "{{id}}"
+    summary: "{{brand}} — {{name}} {{size}} · £{{price}}"
+    sortable_fields: [order, brand, name, price]
+    view_groups:
+      - { label: Brand, field: brand }
+    fields:
+      - label: "ID (URL ka hissa)"
+        name: id
+        widget: string
+        pattern: ["^[a-z0-9-]+$", "Sirf chhote letters, numbers aur dash. Misal: dior-sauvage-100"]
+        hint: "Har perfume ki alag. Brand-naam-size, jaise dior-sauvage-100. Baad mein na badlein."
+      - { label: Brand, name: brand, widget: string, hint: "Bilkul isi tarah likhein: Louis Vuitton / Chanel / Yves Saint Laurent" }
+      - { label: "Perfume ka naam", name: name, widget: string }
+      - { label: Size, name: size, widget: string, hint: "Misal: 100ml" }
+      - { label: "Price (£)", name: price, widget: number, value_type: float, min: 1, step: 0.01 }
+      - label: "Kis ke liye"
+        name: gender
+        widget: select
+        options:
+          - { label: "For Him", value: men }
+          - { label: "For Her", value: women }
+          - { label: Unisex, value: unisex }
+      - label: "Khushboo ki qism"
+        name: family
+        widget: select
+        required: false
+        options: ["Fresh", "Floral", "Warm & Woody"]
+      - label: Photo
+        name: image
+        widget: image
+        required: false
+        hint: "Square photo, saaf safed ya transparent background (PNG/WebP). Photo na ho to bottle ki drawing dikhegi."
+        choose_url: false
+      - { label: "Stock mein hai", name: inStock, widget: boolean, default: true, hint: "Band karein to 'Sold out' ho jayega" }
+      - { label: "Homepage par dikhayein (Signature selection)", name: featured, widget: boolean, default: false, required: false, hint: "Zyada se zyada 4" }
+      - { label: "Tarteeb", name: order, widget: number, value_type: int, default: 500, hint: "Chhota number pehle dikhta hai" }
+      - label: Type
+        name: type
+        widget: select
+        required: false
+        options: ["EDT", "EDP", "Parfum", "Extrait"]
+      - { label: "Taaruf (description)", name: description, widget: text, required: false }
+      - label: "Notes"
+        name: notes
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Top notes", name: top, widget: list, required: false, hint: "Comma se alag karein" }
+          - { label: "Heart notes", name: heart, widget: list, required: false }
+          - { label: "Base notes", name: base, widget: list, required: false }
+      - label: "Size group"
+        name: group
+        widget: string
+        required: false
+        hint: "Ek hi perfume ke alag sizes (50ml, 100ml) mein yahan ek jaisa naam likhein, jaise chanel-chance-eau-tendre. Shop mein ek card banega."
+      - { label: "Draft (site par na dikhayein)", name: draft, widget: boolean, default: false, required: false }
+      - label: "Bottle drawing (sirf jab photo na ho)"
+        name: color
+        widget: string
+        required: false
+        hint: "Rang ka code, jaise #c9a227"
+      - label: "Bottle ki shakal"
+        name: shape
+        widget: select
+        required: false
+        options: ["square", "tall", "round"]

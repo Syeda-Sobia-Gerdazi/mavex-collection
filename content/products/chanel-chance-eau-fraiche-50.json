@@ -1,0 +1,15 @@
+{
+  "order": 150,
+  "id": "chanel-chance-eau-fraiche-50",
+  "family": "Fresh",
+  "group": "chanel-chance-eau-fraiche",
+  "image": "assets/img/products/chance-eau-fraiche.webp",
+  "brand": "Chanel",
+  "name": "Chance Eau Fraîche",
+  "size": "50ml",
+  "price": 100,
+  "gender": "women",
+  "color": "#c9d67a",
+  "shape": "round",
+  "inStock": true
+}

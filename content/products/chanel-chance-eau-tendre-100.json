@@ -1,0 +1,15 @@
+{
+  "order": 120,
+  "id": "chanel-chance-eau-tendre-100",
+  "family": "Floral",
+  "group": "chanel-chance-eau-tendre",
+  "image": "assets/img/products/chance-eau-tendre.webp",
+  "brand": "Chanel",
+  "name": "Chance Eau Tendre",
+  "size": "100ml",
+  "price": 100,
+  "gender": "women",
+  "color": "#e3a3b6",
+  "shape": "round",
+  "inStock": true
+}

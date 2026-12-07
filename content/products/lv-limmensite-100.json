@@ -1,0 +1,14 @@
+{
+  "order": 80,
+  "id": "lv-limmensite-100",
+  "family": "Fresh",
+  "image": "assets/img/products/limmensite.webp",
+  "brand": "Louis Vuitton",
+  "name": "L'Immensité",
+  "size": "100ml",
+  "price": 100,
+  "gender": "men",
+  "color": "#3b6ea5",
+  "shape": "square",
+  "inStock": true
+}

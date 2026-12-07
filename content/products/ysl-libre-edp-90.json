@@ -1,0 +1,16 @@
+{
+  "order": 90,
+  "id": "ysl-libre-edp-90",
+  "family": "Floral",
+  "image": "assets/img/products/libre.webp",
+  "brand": "Yves Saint Laurent",
+  "name": "Libre",
+  "type": "EDP",
+  "size": "90ml",
+  "price": 100,
+  "gender": "women",
+  "featured": true,
+  "color": "#c9a227",
+  "shape": "square",
+  "inStock": true
+}

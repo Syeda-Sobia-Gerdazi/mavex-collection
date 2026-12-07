@@ -1,0 +1,14 @@
+{
+  "order": 40,
+  "id": "lv-pur-ambre-100",
+  "family": "Warm & Woody",
+  "image": "assets/img/products/pur-ambre.webp",
+  "brand": "Louis Vuitton",
+  "name": "Pur Ambre",
+  "size": "100ml",
+  "price": 100,
+  "gender": "unisex",
+  "color": "#a0561e",
+  "shape": "square",
+  "inStock": true
+}

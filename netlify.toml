@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "site"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Netlify wala address hamesha asal domain par bhej do
+[[redirects]]
+  from = "https://mavex-collection.netlify.app/*"
+  to = "https://mavexcollection.co.uk/:splat"
+  status = 301
+  force = true

@@ -1,0 +1,15 @@
+{
+  "order": 20,
+  "id": "lv-imagination-100",
+  "family": "Fresh",
+  "image": "assets/img/products/imagination.webp",
+  "brand": "Louis Vuitton",
+  "name": "Imagination",
+  "size": "100ml",
+  "price": 100,
+  "gender": "men",
+  "featured": true,
+  "color": "#2f4f6b",
+  "shape": "square",
+  "inStock": true
+}

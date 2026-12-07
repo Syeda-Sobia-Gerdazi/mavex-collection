@@ -1,0 +1,15 @@
+{
+  "order": 10,
+  "id": "lv-ombre-nomade-100",
+  "family": "Warm & Woody",
+  "image": "assets/img/products/ombre-nomade.webp",
+  "brand": "Louis Vuitton",
+  "name": "Ombre Nomade",
+  "size": "100ml",
+  "price": 100,
+  "gender": "unisex",
+  "featured": true,
+  "color": "#3a2418",
+  "shape": "square",
+  "inStock": true
+}
