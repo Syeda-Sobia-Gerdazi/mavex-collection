@@ -35,7 +35,7 @@ Kaise kaam karta hai: har perfume `content/products/` mein ek JSON file hai. Har
 Delivery charge (`SHIPPING_FEE`) aur free delivery ki had (`FREE_SHIPPING_FROM`) bhi wahin hain. Agar inhein badlein to `netlify/functions/create-checkout.js` mein bhi wahi values daalein.
 
 ## 4. Site live karna (Netlify, free) — ho chuka hai
-Site GitHub (Syeda-Sobia-Gerdazi/mavex-collection, private) se judi hai. GitHub par har tabdeeli khud live ho jati hai.
+Site GitHub (Syeda-Sobia-Gerdazi/mavex-collection, public) se judi hai. Public is liye hai ke Netlify free plan private repo se build nahi karta. Is mein koi password ya key nahi rakhni. GitHub par har tabdeeli khud live ho jati hai.
 1. (Pehle ka tareeqa, ab zaroorat nahi) GitHub repository banayein.
 2. **netlify.com** par GitHub se sign up karein → **Add new site → Import an existing project** → apni repository chunein → **Deploy**.
 3. Netlify aapko ek address dega, jaise `mavex-xyz.netlify.app`.
