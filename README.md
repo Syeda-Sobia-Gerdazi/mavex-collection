@@ -17,21 +17,26 @@
 ## 1. Site apne computer par dekhna
 `site/index.html` par double click karein. Checkout yahan nahi chalega, woh site live hone ke baad chalega.
 
-## 2. Products badalna
-`site/assets/js/products.js` ko Notepad ya VS Code mein kholein. Har product ek `{ ... }` block hai.
-- Naya product: koi block copy karke neeche paste karein aur `id`, naam, price waghera badal dein. `id` har product ki alag honi chahiye.
-- Photo lagani ho: photo `site/assets/img/products/` folder mein rakhein aur product mein yeh line daalein:
-  `image: "assets/img/products/aventus.jpg",`
-  Photo square ho aur background saaf ya transparent ho to sab se achhi lagti hai.
-- Stock khatam ho jaye: `inStock: false`
-- **Yeh abhi SAMPLE products aur prices hain. Launch se pehle apne asli products daalein.**
+## 2. Products badalna: Admin panel
+**https://mavexcollection.co.uk/admin** kholein → **Login with GitHub** (account: Syeda-Sobia-Gerdazi).
+- **Naya perfume:** Perfumes → **New Perfume** → details bharein → photo upload → **Publish → Publish now**.
+- **Price ya photo badalni ho:** list mein perfume par click → badlein → **Publish**.
+- **Stock khatam ho jaye:** "Stock mein hai" band karein → Publish. Site par "Sold out" aa jayega.
+- 1–2 minute mein tabdeeli site par aa jati hai (Netlify → Deploys mein dekh sakte hain).
+- Photo square ho aur background saaf safed ya transparent ho to sab se achhi lagti hai.
+- Data mein ghalti ho (jaise price khaali) to Netlify deploy rok deta hai aur purani site chalti rehti hai. Netlify → Deploys mein laal "Failed" par click karke wajah dekh sakte hain.
+
+Kisi aur ko admin dena ho: GitHub repository → **Settings → Collaborators → Add people**. Us ke paas apna GitHub account hona chahiye.
+
+Kaise kaam karta hai: har perfume `content/products/` mein ek JSON file hai. Har deploy par `scripts/build-products.js` un se `site/assets/js/products.js` banata hai. Website aur checkout dono products aur prices wahin se lete hain. `products.js` ko seedha edit na karein.
 
 ## 3. Email aur social links
 `site/assets/js/main.js` ke shuru mein `CONTACT_EMAIL`, `INSTAGRAM_URL` aur `TIKTOK_URL` badal dein.
 Delivery charge (`SHIPPING_FEE`) aur free delivery ki had (`FREE_SHIPPING_FROM`) bhi wahin hain. Agar inhein badlein to `netlify/functions/create-checkout.js` mein bhi wahi values daalein.
 
-## 4. Site live karna (Netlify, free)
-1. **github.com** par account banayein aur is folder ko ek naye (private) repository mein upload karein.
+## 4. Site live karna (Netlify, free) — ho chuka hai
+Site GitHub (Syeda-Sobia-Gerdazi/mavex-collection, private) se judi hai. GitHub par har tabdeeli khud live ho jati hai.
+1. (Pehle ka tareeqa, ab zaroorat nahi) GitHub repository banayein.
 2. **netlify.com** par GitHub se sign up karein → **Add new site → Import an existing project** → apni repository chunein → **Deploy**.
 3. Netlify aapko ek address dega, jaise `mavex-xyz.netlify.app`.
 
