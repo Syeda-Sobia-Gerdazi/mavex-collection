@@ -4,7 +4,7 @@
   "private": true,
   "description": "MAVEX Collection perfume store",
   "scripts": {
-    "build": "node scripts/build-products.js"
+    "build": "node scripts/build-products.js && node scripts/build-pages.js"
   },
   "dependencies": {
     "stripe": "^17.0.0"

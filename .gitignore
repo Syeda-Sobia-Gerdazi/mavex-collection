@@ -1,3 +1,6 @@
 node_modules/
 .netlify/
 .env
+site/perfume/
+site/brands/
+site/sitemap.xml

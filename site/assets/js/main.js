@@ -23,6 +23,10 @@
   function money(n) { return "£" + Number(n).toFixed(2); }
   function byId(id) { return PRODUCTS.find(function (p) { return p.id === id; }); }
   function params() { return new URLSearchParams(location.search); }
+  // Saaf links: har perfume ka /perfume/<id>/ aur har brand ka /brands/<naam>/ page
+  function purl(id) { return "/perfume/" + encodeURIComponent(id) + "/"; }
+  function bslug(b) { return String(b).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function burl(b) { return "/brands/" + bslug(b) + "/"; }
   var genderLabel = { men: "For Him", women: "For Her", unisex: "Unisex" };
   function allNotes(p) { var n = p.notes || {}; return [].concat(n.top || [], n.heart || [], n.base || []); }
   function metaLine() { return Array.prototype.filter.call(arguments, Boolean).map(esc).join(" · "); }
@@ -194,6 +198,7 @@
         (TIKTOK_URL ? '<a href="' + TIKTOK_URL + '" aria-label="TikTok" target="_blank" rel="noopener">' + ICON.tiktok + '</a>' : '') +
         '<a href="mailto:' + CONTACT_EMAIL + '" aria-label="Email">' + ICON.mail + '</a></div></div>' +
         '<div><h4>Shop</h4><ul><li><a href="shop.html">All Fragrances</a></li><li><a href="shop.html?gender=men">For Him</a></li><li><a href="shop.html?gender=women">For Her</a></li><li><a href="shop.html?gender=unisex">Unisex</a></li></ul></div>' +
+        '<div><h4>Brands</h4><ul>' + Array.from(new Set(PRODUCTS.map(function (p) { return p.brand; }))).sort().map(function (b) { return '<li><a href="' + burl(b) + '">' + esc(b) + '</a></li>'; }).join("") + '</ul></div>' +
         '<div><h4>Help</h4><ul><li><a href="policies.html#shipping">Delivery</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#authenticity">Authenticity</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>' +
         '<div><h4>Legal</h4><ul><li><a href="policies.html#terms">Terms &amp; Conditions</a></li><li><a href="policies.html#privacy">Privacy Policy</a></li><li><a href="about.html">About MAVEX</a></li></ul></div>' +
         '</div>' +
@@ -209,7 +214,7 @@
   function itemRow(i) {
     var p = byId(i.id);
     return '<div class="cart-item">' +
-      '<a class="cart-thumb" href="product.html?id=' + encodeURIComponent(p.id) + '">' + media(p) + '</a>' +
+      '<a class="cart-thumb" href="' + purl(p.id) + '">' + media(p) + '</a>' +
       '<div><span class="card-brand">' + esc(p.brand) + '</span><h3 class="card-name">' + esc(p.name) + '</h3><span class="card-meta">' + metaLine(p.type, p.size, money(p.price)) + '</span></div>' +
       '<div class="cart-right"><div class="qty"><button type="button" data-dec="' + esc(p.id) + '" aria-label="Decrease">−</button><span>' + i.qty + '</span><button type="button" data-inc="' + esc(p.id) + '" aria-label="Increase">+</button></div>' +
       '<span class="price">' + money(p.price * i.qty) + '</span>' +
@@ -388,13 +393,13 @@
     var prices = vs.map(function (v) { return v.price; });
     var minP = Math.min.apply(null, prices), same = prices.every(function (x) { return x === minP; });
     var sizes = vs.map(function (v) { return v.size; }).join(" / ");
-    var href = "product.html?id=" + encodeURIComponent(p.id);
+    var href = purl(p.id);
     return '<article class="card">' +
-      '<a class="card-media" href="product.html?id=' + encodeURIComponent(p.id) + '">' + media(p) +
+      '<a class="card-media" href="' + purl(p.id) + '">' + media(p) +
       (sold ? '<span class="badge sold">Sold out</span>' : '<span class="badge">Authentic</span>') + '</a>' +
       '<div class="card-body">' +
       '<span class="card-brand">' + esc(p.brand) + '</span>' +
-      '<a href="product.html?id=' + encodeURIComponent(p.id) + '"><h3 class="card-name">' + esc(p.name) + '</h3></a>' +
+      '<a href="' + purl(p.id) + '"><h3 class="card-name">' + esc(p.name) + '</h3></a>' +
       '<span class="card-meta">' + metaLine(p.type, sizes, genderLabel[p.gender]) + '</span>' +
       '<div class="card-foot"><span class="price">' + (same ? "" : '<small class="from">From </small>') + money(minP) + '</span>' +
       (multi && !sold
@@ -419,15 +424,15 @@
     var rail = $("#lv-rail");
     if (rail) {
       rail.innerHTML = primaries(PRODUCTS.filter(function (p) { return p.brand === "Louis Vuitton"; })).map(function (p) {
-        return '<a class="spot-card" href="product.html?id=' + encodeURIComponent(p.id) + '"><span class="spot-media">' + media(p) + '</span>' +
+        return '<a class="spot-card" href="' + purl(p.id) + '"><span class="spot-media">' + media(p) + '</span>' +
           '<span class="spot-name">' + esc(p.name) + '</span><span class="spot-price">' + money(p.price) + '</span></a>';
       }).join("");
     }
     var track = $("#brands-track");
     if (track) {
       var brands = Array.from(new Set(PRODUCTS.map(function (p) { return p.brand; })));
-      var html = brands.map(function (b) { return "<span>" + esc(b.toUpperCase()) + "</span>"; }).join("");
-      track.innerHTML = html + html.replace(/<span>/g, '<span aria-hidden="true">');
+        var html = brands.map(function (b) { return '<a href="' + burl(b) + '">' + esc(b.toUpperCase()) + "</a>"; }).join("");
+      track.innerHTML = html + html.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
     }
   }
 
@@ -479,7 +484,7 @@
   // Google ke liye: description, canonical link aur product ki details (price, stock, brand)
   function seoProduct(p) {
     var SITE = "https://mavexcollection.co.uk/";
-    var url = SITE + "product.html?id=" + encodeURIComponent(p.id);
+    var url = "https://mavexcollection.co.uk" + purl(p.id);
     var desc = p.description || ("Buy " + p.brand + " " + p.name + " " + (p.type ? p.type + " " : "") + p.size +
       " at MAVEX Collection. 100% original, brand new and factory sealed, with fast UK delivery.");
     function tag(sel, make) { var el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; }
@@ -494,6 +499,7 @@
         itemCondition: "https://schema.org/NewCondition" }
     };
     if (p.image) data.image = SITE + p.image;
+    if (document.head.querySelector('script[type="application/ld+json"]')) return;
     var s = document.createElement("script");
     s.type = "application/ld+json";
     s.textContent = JSON.stringify(data);
@@ -502,26 +508,26 @@
 
   function product() {
     var root = $("#product-root");
-    var p = byId(params().get("id"));
+    var p = byId(document.body.getAttribute("data-product-id") || params().get("id"));
     if (!p) {
       root.innerHTML = '<div class="center-box"><h1>Fragrance not found</h1><p class="muted">This product may no longer be available.</p><div class="actions"><a class="btn btn-gold" href="shop.html">Browse the collection</a></div></div>';
       return;
     }
-    document.title = p.brand + " " + p.name + " " + p.size + " | MAVEX Collection";
+    document.title = p.brand + " " + p.name + (p.type ? " " + p.type : "") + " " + p.size + " | Original | MAVEX Collection";
     seoProduct(p);
     var sold = p.inStock === false, qty = 1, vs = variants(p);
     var sizePicker = vs.length > 1
       ? '<div class="sizes" role="group" aria-label="Size">' + vs.map(function (v) {
-          return '<a class="size' + (v.id === p.id ? " active" : "") + (v.inStock === false ? " out" : "") + '" href="product.html?id=' + encodeURIComponent(v.id) + '"' +
+          return '<a class="size' + (v.id === p.id ? " active" : "") + (v.inStock === false ? " out" : "") + '" href="' + purl(v.id) + '"' +
             (v.id === p.id ? ' aria-current="true"' : "") + '>' + esc(v.size) + '</a>';
         }).join("") + '</div>'
       : "";
     root.innerHTML =
-      '<div class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / ' + esc(p.name) + '</div>' +
+      '<div class="breadcrumb"><a href="index.html">Home</a> / <a href="' + burl(p.brand) + '">' + esc(p.brand) + '</a> / ' + esc(p.name) + '</div>' +
       '<div class="pdp">' +
       '<div class="pdp-media' + (p.image ? " zoomable" : "") + '">' + media(p) + (p.image ? '<span class="zoom-hint">Tap to zoom</span>' : "") + '</div>' +
       '<div class="pdp-info">' +
-      '<span class="card-brand">' + esc(p.brand) + '</span>' +
+      '<a class="card-brand" href="' + burl(p.brand) + '">' + esc(p.brand) + '</a>' +
       '<h1>' + esc(p.name) + '</h1>' +
       '<div class="pdp-tags">' + [p.type, vs.length > 1 ? "" : p.size, genderLabel[p.gender], p.family].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' +
       sizePicker +
@@ -636,7 +642,15 @@
   }
 
   renderChrome();
-  var pages = { home: home, shop: shop, product: product, cart: cart, success: success, contact: contact };
+  function brandPage() {
+    var b = document.body.getAttribute("data-brand"), grid = $("#brand-grid");
+    if (!grid) return;
+    var list = primaries(PRODUCTS.filter(function (p) { return p.brand === b; }));
+    grid.innerHTML = list.length ? list.map(card).join("") : '<p class="empty">New arrivals from this house are coming soon.</p>';
+    reveal(grid);
+  }
+
+  var pages = { brand: brandPage, home: home, shop: shop, product: product, cart: cart, success: success, contact: contact };
   if (pages[page]) pages[page]();
   decorate();
 })();

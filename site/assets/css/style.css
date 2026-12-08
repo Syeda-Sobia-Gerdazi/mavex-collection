@@ -250,7 +250,8 @@ p { margin: 0 0 1em; }
 /* ---------- Brands marquee ---------- */
 .brands { border-block: 1px solid var(--line); overflow: hidden; padding: 26px 0; background: var(--deep); }
 .brands-track { display: flex; gap: 60px; width: max-content; animation: scroll 40s linear infinite; }
-.brands-track span { font-family: var(--display); font-size: 1.3rem; letter-spacing: .3em; color: var(--silver); white-space: nowrap; opacity: .75; }
+.brands-track span, .brands-track a { font-family: var(--display); font-size: 1.3rem; letter-spacing: .3em; color: var(--silver); white-space: nowrap; opacity: .75; }
+.brands-track a:hover { color: var(--gold); opacity: 1; }
 @keyframes scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .brands-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } }
 
@@ -372,7 +373,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); background: var(--deep); padding: 70px 0 30px; margin-top: 40px; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 32px; }
 .footer-grid h4 { font-weight: 400; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .footer-grid a { color: var(--silver); font-size: .9rem; }
@@ -720,3 +721,16 @@ body.lb-open { overflow: hidden; }
   .pdp { display: flex; flex-direction: column; }
   .pdp-media { position: relative; top: auto; width: 100%; }
 }
+
+/* Homepage: SEO taaruf aur FAQ */
+.container.narrow { max-width: 860px; }
+.seo-intro .center { text-align: center; line-height: 1.8; }
+.seo-intro a { color: var(--gold); }
+.faq { margin-top: 46px; }
+.faq h3 { font-size: 1.6rem; text-align: center; margin: 0 0 18px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 18px 4px; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-size: 1rem; color: var(--text); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; line-height: 1; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 12px 0 0; color: var(--muted); line-height: 1.7; }

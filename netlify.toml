@@ -19,3 +19,11 @@
   to = "https://mavexcollection.co.uk/:splat"
   status = 301
   force = true
+
+# Purane product links (product.html?id=...) naye saaf page par
+[[redirects]]
+  from = "/product.html"
+  to = "/perfume/:id/"
+  status = 301
+  force = true
+  query = {id = ":id"}
