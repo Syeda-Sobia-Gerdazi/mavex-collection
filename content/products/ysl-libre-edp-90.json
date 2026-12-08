@@ -12,5 +12,21 @@
   "featured": true,
   "color": "#c9a227",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "description": "The fragrance of freedom from Yves Saint Laurent. French lavender meets Moroccan orange blossom, warmed by Madagascan vanilla and musk — a bold, elegant floral with a daring edge.",
+  "notes": {
+    "top": [
+      "Mandarin",
+      "Lavender",
+      "Neroli"
+    ],
+    "heart": [
+      "Orange blossom",
+      "Jasmine sambac"
+    ],
+    "base": [
+      "Madagascan vanilla",
+      "White musks"
+    ]
+  }
 }

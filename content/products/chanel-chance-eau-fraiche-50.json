@@ -11,5 +11,18 @@
   "gender": "women",
   "color": "#c9d67a",
   "shape": "round",
-  "inStock": true
+  "inStock": true,
+  "type": "EDT",
+  "description": "The fresh, energetic side of Chance. Zesty citron and soft jasmine meet the vibrant warmth of teak wood — a sparkling, spirited Eau de Toilette for every day.",
+  "notes": {
+    "top": [
+      "Citron"
+    ],
+    "heart": [
+      "Jasmine"
+    ],
+    "base": [
+      "Teak wood"
+    ]
+  }
 }

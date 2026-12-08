@@ -2,7 +2,7 @@
   content/products/*.json  ->  site/assets/js/products.js
 
   Admin panel (Decap CMS) har perfume ko content/products/ mein ek JSON file
-  ke taur par save karta hai. Netlify har deploy par yeh script chalata hai.
+  ke taur par save karta hai. Cloudflare har deploy par yeh script chalata hai.
   Website aur checkout dono products.js se products aur prices lete hain.
 
   Data mein ghalti ho to script ruk jata hai aur deploy fail hota hai,

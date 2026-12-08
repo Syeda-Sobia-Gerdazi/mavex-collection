@@ -11,5 +11,19 @@
   "featured": true,
   "color": "#3a2418",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "type": "EDP",
+  "description": "A majestic oud by Louis Vuitton master perfumer Jacques Cavallier Belletrud. Rich Assam oud is softened by benzoin and incense, lifted by a juicy touch of raspberry — smoky, leathery and deeply sensual.",
+  "notes": {
+    "top": [
+      "Raspberry"
+    ],
+    "heart": [
+      "Incense",
+      "Benzoin"
+    ],
+    "base": [
+      "Oud wood"
+    ]
+  }
 }

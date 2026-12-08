@@ -10,5 +10,16 @@
   "gender": "unisex",
   "color": "#c98a8a",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "type": "EDP",
+  "description": "A tribute to the perfume culture of the Middle East and the companion to Ombre Nomade. Grasse Centifolia rose is set against oud wood and ambergris — opulent, warm and unforgettable.",
+  "notes": {
+    "heart": [
+      "Centifolia rose"
+    ],
+    "base": [
+      "Oud wood",
+      "Ambergris"
+    ]
+  }
 }

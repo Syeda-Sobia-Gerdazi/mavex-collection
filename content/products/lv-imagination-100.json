@@ -11,5 +11,22 @@
   "featured": true,
   "color": "#2f4f6b",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "type": "EDP",
+  "description": "A luminous, modern signature built on an unexpected pairing of amber and Chinese black tea. Sparkling citron and Calabrian bergamot open onto neroli, ginger and cinnamon for a fresh scent with lasting warmth.",
+  "notes": {
+    "top": [
+      "Calabrian bergamot",
+      "Sicilian citron"
+    ],
+    "heart": [
+      "Neroli",
+      "Ginger",
+      "Ceylon cinnamon"
+    ],
+    "base": [
+      "Chinese black tea",
+      "Ambroxan"
+    ]
+  }
 }

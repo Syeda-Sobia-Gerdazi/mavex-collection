@@ -10,5 +10,20 @@
   "gender": "men",
   "color": "#3b6ea5",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "type": "EDP",
+  "description": "One of Louis Vuitton’s first fragrances for men. Crackling ginger and fresh grapefruit are softened by a warm amber note — a fresh, spicy scent that captures a sense of open horizons.",
+  "notes": {
+    "top": [
+      "Grapefruit",
+      "Ginger"
+    ],
+    "heart": [
+      "Labdanum"
+    ],
+    "base": [
+      "Ambroxan",
+      "Ambergris"
+    ]
+  }
 }

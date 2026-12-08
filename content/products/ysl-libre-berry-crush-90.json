@@ -10,5 +10,24 @@
   "gender": "women",
   "color": "#8e2a4f",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "type": "EDP",
+  "description": "A fruity floral twist on Libre. Juicy raspberry and mandarin open onto lavender, orange blossom and a sunny coconut accord, finished with bourbon vanilla — playful, bright and addictive.",
+  "notes": {
+    "top": [
+      "Raspberry",
+      "Mandarin",
+      "Lavandin"
+    ],
+    "heart": [
+      "Lavender",
+      "Orange blossom",
+      "Coconut"
+    ],
+    "base": [
+      "Bourbon vanilla",
+      "Amber",
+      "Musks"
+    ]
+  }
 }

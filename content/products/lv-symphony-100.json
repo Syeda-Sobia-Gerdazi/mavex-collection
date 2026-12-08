@@ -10,5 +10,17 @@
   "gender": "unisex",
   "color": "#b8862f",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "type": "Extrait",
+  "description": "Part of Louis Vuitton’s Les Extraits collection, in the sculptural bottle designed by architect Frank Gehry. Fresh ginger meets a sparkling cocktail of grapefruit, bergamot and orange — bright, radiant and joyful.",
+  "notes": {
+    "top": [
+      "Grapefruit",
+      "Bergamot",
+      "Orange"
+    ],
+    "heart": [
+      "Ginger"
+    ]
+  }
 }

@@ -11,5 +11,21 @@
   "featured": true,
   "color": "#d6a77a",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "type": "EDP",
+  "description": "Chanel’s irresistibly modern classic. Lively orange opens onto a feminine heart of jasmine and rose, resting on sensual patchouli and vetiver — fresh, confident and timeless.",
+  "notes": {
+    "top": [
+      "Orange",
+      "Bergamot"
+    ],
+    "heart": [
+      "Jasmine",
+      "Rose"
+    ],
+    "base": [
+      "Patchouli",
+      "Vetiver"
+    ]
+  }
 }

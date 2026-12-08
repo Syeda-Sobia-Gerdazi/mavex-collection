@@ -10,5 +10,12 @@
   "gender": "unisex",
   "color": "#a0561e",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "description": "From Louis Vuitton’s Pure Perfumes collection, created to be worn alone or layered with other fragrances. A natural ambergris infusion with Ambroxan gives a warm, woody and softly mineral, sea-salt glow.",
+  "notes": {
+    "base": [
+      "Ambergris",
+      "Ambroxan"
+    ]
+  }
 }

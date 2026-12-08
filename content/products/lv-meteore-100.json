@@ -10,5 +10,20 @@
   "gender": "men",
   "color": "#4f7f8c",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "description": "An energetic, fresh fragrance from Louis Vuitton. Sparkling Sicilian mandarin and bergamot meet Sichuan pepper and lavender, settling on an earthy Java vetiver — vibrant, spicy and clean.",
+  "notes": {
+    "top": [
+      "Sicilian mandarin",
+      "Italian bergamot"
+    ],
+    "heart": [
+      "Sichuan pepper",
+      "Lavender",
+      "Neroli"
+    ],
+    "base": [
+      "Java vetiver"
+    ]
+  }
 }

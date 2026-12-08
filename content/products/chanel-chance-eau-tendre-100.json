@@ -11,5 +11,20 @@
   "gender": "women",
   "color": "#e3a3b6",
   "shape": "round",
-  "inStock": true
+  "inStock": true,
+  "type": "EDP",
+  "description": "The Eau de Parfum version of Chance Eau Tendre — softer, rounder and more floral. Grapefruit and quince lead to jasmine and rose, wrapped in delicate white musk.",
+  "notes": {
+    "top": [
+      "Grapefruit",
+      "Quince"
+    ],
+    "heart": [
+      "Jasmine",
+      "Rose"
+    ],
+    "base": [
+      "White musk"
+    ]
+  }
 }

@@ -10,5 +10,12 @@
   "gender": "unisex",
   "color": "#2a1a12",
   "shape": "square",
-  "inStock": true
+  "inStock": true,
+  "description": "A pure, concentrated expression of Assam oud by Jacques Cavallier Belletrud, wrapped in soft white musks. Woody, ambery and gently animalic — rare oud in its most refined form.",
+  "notes": {
+    "base": [
+      "Assam oud",
+      "White musks"
+    ]
+  }
 }
