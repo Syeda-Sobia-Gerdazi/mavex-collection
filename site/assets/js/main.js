@@ -435,6 +435,15 @@
           '<span class="spot-name">' + esc(p.name) + '</span><span class="spot-price">' + money(p.price) + '</span></a>';
       }).join("");
     }
+    document.querySelectorAll(".tile[data-gender]").forEach(function (t) {
+      var g = t.getAttribute("data-gender");
+      var list = primaries(PRODUCTS.filter(function (p) { return p.gender === g; }));
+      var cnt = t.querySelector(".tile-count");
+      if (cnt) cnt.textContent = list.length ? list.length + (list.length === 1 ? " fragrance" : " fragrances") : "";
+      var box = t.querySelector(".tile-bottles");
+      var pics = list.filter(function (p) { return p.image; }).sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }).slice(0, 3);
+      if (box) box.innerHTML = pics.map(function (p) { return '<img src="' + esc(p.image) + '" alt="" loading="lazy">'; }).join("");
+    });
     var track = $("#brands-track");
     if (track) {
       var brands = Array.from(new Set(PRODUCTS.map(function (p) { return p.brand; })));

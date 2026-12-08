@@ -244,8 +244,20 @@ p { margin: 0 0 1em; }
 .tile:nth-child(3) { background: radial-gradient(circle at 80% 10%, rgba(240, 199, 94, .18), transparent 55%), var(--panel); }
 .tile:hover { border-color: rgba(240, 199, 94, .4); }
 .tile h3 { font-size: 2rem; margin: 0; }
-.tile span { font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-top: 8px; }
-@media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } .tile { min-height: 170px; } }
+.tile .tile-cta { display: inline-block; font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-top: 12px; }
+.tile-body { position: relative; z-index: 2; }
+.tile p { margin: 6px 0 0; color: var(--muted, #b9b2a6); font-size: .95rem; max-width: 26ch; line-height: 1.5; }
+.tile-count { display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted, #b9b2a6); margin-bottom: 6px; min-height: 1em; }
+.tile-bottles { position: absolute; top: 16px; right: 10px; width: 72%; height: 64%; z-index: 1; pointer-events: none; }
+.tile-bottles img { position: absolute; bottom: 0; height: 100%; width: auto; max-width: 48%; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); transition: transform .45s ease; }
+.tile-bottles img:nth-child(1) { right: 34%; transform: rotate(-9deg) scale(.82); transform-origin: bottom center; opacity: .85; }
+.tile-bottles img:nth-child(2) { right: 0; transform: rotate(8deg) scale(.82); transform-origin: bottom center; opacity: .85; }
+.tile-bottles img:nth-child(3) { right: 15%; transform: scale(1); z-index: 2; }
+.tile:hover .tile-bottles img:nth-child(1) { transform: rotate(-14deg) scale(.86) translateX(-6px); }
+.tile:hover .tile-bottles img:nth-child(2) { transform: rotate(13deg) scale(.86) translateX(6px); }
+.tile:hover .tile-bottles img:nth-child(3) { transform: translateY(-6px) scale(1.03); }
+.tile { min-height: 340px; }
+@media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } .tile { min-height: 280px; } }
 
 /* ---------- Brands marquee ---------- */
 .brands { border-block: 1px solid var(--line); overflow: hidden; padding: 26px 0; background: var(--deep); }
@@ -478,7 +490,7 @@ p { margin: 0 0 1em; }
   h1 { font-size: 2.1rem; }
   h2 { font-size: 1.75rem; }
   .section { padding: 52px 0; }
-  .tile { min-height: 130px; padding: 22px; }
+  .tile { min-height: 260px; padding: 22px; }
   .tile h3 { font-size: 1.6rem; }
   .story { gap: 30px; }
   .story-art { max-width: 240px; }
@@ -735,3 +747,54 @@ body.lb-open { overflow: hidden; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 12px 0 0; color: var(--muted); line-height: 1.7; }
 .form-msg { margin: 6px 0 0; font-size: .88rem; color: var(--muted); }
+
+/* ---------- Shop by collection: rang, roshni aur chamak ---------- */
+.tile[data-gender="men"] { --acc: 127, 182, 217; }
+.tile[data-gender="women"] { --acc: 232, 150, 170; }
+.tile[data-gender="unisex"] { --acc: 240, 199, 94; }
+.tile[data-gender] {
+  background:
+    radial-gradient(circle at 72% 28%, rgba(var(--acc), .24), transparent 58%),
+    linear-gradient(160deg, rgba(var(--acc), .07), transparent 55%),
+    var(--panel);
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .45s;
+}
+.tile[data-gender]:hover {
+  transform: translateY(-6px);
+  border-color: rgba(var(--acc), .55);
+  box-shadow: 0 26px 50px -22px rgba(var(--acc), .5);
+}
+/* sheeshe par roshni ki lakeer */
+.tile[data-gender]::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .09), transparent);
+  transform: skewX(-18deg); transition: left .9s ease; z-index: 3; pointer-events: none;
+}
+.tile[data-gender]:hover::after { left: 130%; }
+/* bottles ke peeche glow aur neeche shelf */
+.tile-bottles::before {
+  content: ""; position: absolute; left: 12%; right: 4%; top: 6%; bottom: 0; z-index: 0;
+  background: radial-gradient(ellipse at 55% 60%, rgba(var(--acc), .38), transparent 65%);
+}
+.tile-bottles::after {
+  content: ""; position: absolute; left: 38%; right: 6%; bottom: -4px; height: 10px; z-index: 0; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .5), transparent 70%);
+}
+.tile-bottles img { z-index: 1; }
+.tile-bottles img:nth-child(3) { z-index: 2; }
+/* bari heading aur sunehri line */
+.tile[data-gender] h3 { font-size: 2.4rem; letter-spacing: .01em; }
+.tile[data-gender] h3::after {
+  content: ""; display: block; width: 38px; height: 1px; margin-top: 10px;
+  background: linear-gradient(90deg, rgb(var(--acc)), var(--gold));
+  transition: width .5s ease;
+}
+.tile[data-gender]:hover h3::after { width: 96px; }
+.tile[data-gender] .tile-cta { transition: letter-spacing .4s; }
+.tile[data-gender]:hover .tile-cta { letter-spacing: .32em; }
+[data-theme="light"] .tile[data-gender]:hover { box-shadow: 0 22px 44px -24px rgba(var(--acc), .7); }
+@media (max-width: 860px) { .tile[data-gender] h3 { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .tile[data-gender], .tile[data-gender]::after, .tile-bottles img, .tile[data-gender] h3::after { transition: none; }
+  .tile[data-gender]:hover { transform: none; }
+}
