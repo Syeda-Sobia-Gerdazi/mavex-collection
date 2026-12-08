@@ -476,6 +476,30 @@
     setChips(); render();
   }
 
+  // Google ke liye: description, canonical link aur product ki details (price, stock, brand)
+  function seoProduct(p) {
+    var SITE = "https://mavexcollection.co.uk/";
+    var url = SITE + "product.html?id=" + encodeURIComponent(p.id);
+    var desc = p.description || ("Buy " + p.brand + " " + p.name + " " + (p.type ? p.type + " " : "") + p.size +
+      " at MAVEX Collection. 100% original, brand new and factory sealed, with fast UK delivery.");
+    function tag(sel, make) { var el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; }
+    tag('meta[name="description"]', function () { var m = document.createElement("meta"); m.name = "description"; return m; }).content = desc;
+    tag('link[rel="canonical"]', function () { var l = document.createElement("link"); l.rel = "canonical"; return l; }).href = url;
+    var data = {
+      "@context": "https://schema.org/", "@type": "Product",
+      name: p.brand + " " + p.name + " " + p.size, brand: { "@type": "Brand", name: p.brand },
+      sku: p.id, description: desc,
+      offers: { "@type": "Offer", url: url, priceCurrency: "GBP", price: p.price.toFixed(2),
+        availability: p.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition" }
+    };
+    if (p.image) data.image = SITE + p.image;
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(data);
+    document.head.appendChild(s);
+  }
+
   function product() {
     var root = $("#product-root");
     var p = byId(params().get("id"));
@@ -484,6 +508,7 @@
       return;
     }
     document.title = p.brand + " " + p.name + " " + p.size + " | MAVEX Collection";
+    seoProduct(p);
     var sold = p.inStock === false, qty = 1, vs = variants(p);
     var sizePicker = vs.length > 1
       ? '<div class="sizes" role="group" aria-label="Size">' + vs.map(function (v) {
