@@ -380,7 +380,11 @@
 
   /* ---------- sizes (ek perfume, kai size) ---------- */
   // Jin products ka "group" ek ho, woh ek hi perfume ke alag size hain.
-  function variants(p) { return p.group ? PRODUCTS.filter(function (x) { return x.group === p.group; }) : [p]; }
+  function variants(p) {
+    if (!p.group) return [p];
+    return PRODUCTS.filter(function (x) { return x.group === p.group; })
+      .sort(function (a, b) { return (parseFloat(a.size) || 0) - (parseFloat(b.size) || 0); });
+  }
   function primaries(list) {
     var seen = {};
     return list.filter(function (p) { if (!p.group) return true; if (seen[p.group]) return false; seen[p.group] = 1; return true; });

@@ -32,7 +32,7 @@ const money = (n) => "£" + Number(n).toFixed(2);
 const abs = (u) => SITE + (u.startsWith("/") ? u : "/" + u);
 const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
-function variants(p) { return p.group ? PRODUCTS.filter((x) => x.group === p.group) : [p]; }
+function variants(p) { return p.group ? PRODUCTS.filter((x) => x.group === p.group).sort((a, b) => (parseFloat(a.size) || 0) - (parseFloat(b.size) || 0)) : [p]; }
 
 function productDescription(p) {
   if (p.description) return p.description;

@@ -43,6 +43,18 @@ collections:
       - { label: "Perfume name", name: name, widget: string }
       - { label: Size, name: size, widget: string, hint: "e.g. 100ml" }
       - { label: "Price (£)", name: price, widget: number, value_type: float, min: 1, step: 0.01 }
+      - label: "More sizes"
+        name: sizes
+        widget: list
+        required: false
+        collapsed: false
+        label_singular: size
+        summary: "{{fields.size}} · £{{fields.price}}"
+        hint: "Sell this perfume in other bottle sizes too (e.g. 30ml, 50ml, 200ml). The size and price above are the main one. Customers choose the size on the product page."
+        fields:
+          - { label: Size, name: size, widget: string, hint: "e.g. 50ml" }
+          - { label: "Price (£)", name: price, widget: number, value_type: float, min: 1, step: 0.01 }
+          - { label: "In stock", name: inStock, widget: boolean, default: true }
       - label: "Gender"
         name: gender
         widget: select

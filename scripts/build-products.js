@@ -66,6 +66,26 @@ for (const f of files) {
   if (p.image && !fs.existsSync(path.join(ROOT, "site", p.image))) errors.push(`${where}: photo nahi mili (${p.image})`);
 
   if (p.inStock === undefined) p.inStock = true;
+
+  // "More sizes": ek hi perfume ke doosre ml (jaise 50ml, 200ml) alag products ban jate hain,
+  // ek hi group mein. Shop mein ek card dikhta hai aur product page par size ke buttons.
+  const extra = Array.isArray(p.sizes) ? p.sizes : [];
+  delete p.sizes;
+  if (extra.length) {
+    const num = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const base = p.id ? p.id.replace(new RegExp("-" + num(p.size).replace(/ml$/, "") + "(ml)?$"), "") : "";
+    p.group = p.group || base;
+    extra.forEach((s, i) => {
+      const v = { ...p, size: s.size, price: typeof s.price === "string" ? Number(s.price) : s.price, inStock: s.inStock !== false, order: (p.order ?? 9999) + (i + 1) / 100 };
+      const w = `${where} → size ${s.size || "?"}`;
+      if (!s.size) errors.push(`${w}: size khaali hai`);
+      if (typeof v.price !== "number" || !isFinite(v.price) || v.price <= 0) errors.push(`${w}: price sahi number nahi`);
+      else v.price = Math.round(v.price * 100) / 100;
+      v.id = `${base}-${num(s.size).replace(/ml$/, "")}`;
+      if (v.id === p.id) errors.push(`${w}: yeh size main size jaisa hi hai`);
+      products.push(v);
+    });
+  }
   products.push(p);
 }
 
