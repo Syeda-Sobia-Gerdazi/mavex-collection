@@ -121,5 +121,9 @@ const js = `/*
 `;
 
 fs.writeFileSync(OUT, js);
+
+// Checkout function (Cloudflare) ke liye wahi list, taa ke prices server par yahin se aayein
+fs.writeFileSync(path.join(ROOT, "functions", "_products.js"),
+  "// YEH FILE KHUD BANTI HAI (scripts/build-products.js). Ise seedha edit na karein.\nexport default " + JSON.stringify(list, null, 2) + ";\n");
 console.log(`products.js: ${list.length} products`);
 

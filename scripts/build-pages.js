@@ -184,12 +184,12 @@ ${cards}
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   ["/", "1.0"],
-  ["/shop.html", "0.9"],
+  ["/shop", "0.9"],
   ...brands.map((b) => [burl(b), "0.8"]),
   ...PRODUCTS.map((p) => [purl(p.id), "0.8"]),
-  ["/about.html", "0.5"],
-  ["/contact.html", "0.5"],
-  ["/policies.html", "0.3"]
+  ["/about", "0.5"],
+  ["/contact", "0.5"],
+  ["/policies", "0.3"]
 ];
 fs.writeFileSync(path.join(SITE_DIR, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

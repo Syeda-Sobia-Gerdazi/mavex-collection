@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /cart.html
-Disallow: /success.html
+Disallow: /cart
+Disallow: /success
 
 Sitemap: https://mavexcollection.co.uk/sitemap.xml

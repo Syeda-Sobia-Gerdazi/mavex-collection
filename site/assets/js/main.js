@@ -8,6 +8,9 @@
   var CONTACT_EMAIL = "mavexcollection@gmail.com"; // apna asli email daalein
   var INSTAGRAM_URL = "https://www.instagram.com/mavexcollection/";
   var TIKTOK_URL = "";  // TikTok ka link yahan daalein, khaali ho to icon nahi dikhega
+  // Contact form ke messages email par: web3forms.com se mufat "access key" le kar yahan daalein.
+  // Khaali ho to form customer ki email app khol deta hai.
+  var CONTACT_FORM_KEY = "";
   var GIFT_WRAP_PRICE = 3.95;    // £ — gift wrapping (create-checkout.js mein bhi yahi)
 
   var page = document.body.getAttribute("data-page");
@@ -615,7 +618,7 @@
     var items = Cart.get();
     if (!items.length) return;
     btn.disabled = true; btn.textContent = "Redirecting…"; msg.textContent = "";
-    fetch("/.netlify/functions/create-checkout", {
+    fetch("/api/create-checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ items: items, gift: Gift.get() })
@@ -642,6 +645,34 @@
     }
     document.querySelectorAll("[data-email]").forEach(function (a) {
       a.href = "mailto:" + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL;
+    });
+    var form = $("#contact-form"), msg = $("#form-msg");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var d = new FormData(form);
+      if (d.get("botcheck")) return;
+      var name = String(d.get("name") || ""), email = String(d.get("email") || ""), order = String(d.get("order") || ""), text = String(d.get("message") || "");
+      if (!CONTACT_FORM_KEY) {
+        // Form service abhi nahi laga: email app khol do, sab kuch pehle se likha hua
+        location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Website enquiry from " + name) +
+          "&body=" + encodeURIComponent(text + "\n\n" + name + " (" + email + ")" + (order ? "\nOrder: " + order : ""));
+        return;
+      }
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true; msg.textContent = "Sending…";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: CONTACT_FORM_KEY, subject: "MAVEX website enquiry from " + name, from_name: "MAVEX Collection website",
+          name: name, email: email, order: order, message: text })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (!res.success) throw new Error(res.message || "failed");
+        form.reset(); msg.textContent = "";
+        var box = $("#sent-box"); if (box) { box.hidden = false; box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      }).catch(function () {
+        msg.textContent = "Sorry, your message could not be sent. Please email us at " + CONTACT_EMAIL + ".";
+      }).then(function () { btn.disabled = false; });
     });
   }
 
